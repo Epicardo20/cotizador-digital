@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cotizador de Servicios Digitales</title>
+  <link rel="icon" href="public/favicon.svg" />
+  <link rel="stylesheet" href="src/css/reset.css" />
+  <link rel="stylesheet" href="src/css/variables.css" />
+  <link rel="stylesheet" href="src/css/layout.css" />
+  <link rel="stylesheet" href="src/css/components.css" />
+  <link rel="stylesheet" href="src/css/animations.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- Header -->
+    <header class="app-header">
+      <div class="app-header__inner container">
+        <div class="app-header__brand">
+          <span class="brand-icon">⚡</span>
+          <span class="brand-name">DevCotizador</span>
+        </div>
+        <p class="app-header__tagline">Estimación instantánea · Sin compromiso</p>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero container">
+      <div class="hero__text">
+        <p class="hero__eyebrow">Herramienta gratuita</p>
+        <h1 class="hero__title">¿Cuánto cuesta<br/><span class="hero__title--accent">tu proyecto?</span></h1>
+        <p class="hero__desc">Configura tu proyecto en 3 pasos y obtén un estimado de precio al instante. El total se recalcula en tiempo real.</p>
+      </div>
+    </section>
+
+    <!-- Main -->
+    <main class="main container">
+
+      <!-- Steps -->
+      <div class="steps-bar" id="stepsBar">
+        <div class="step active" data-step="1">
+          <div class="step__circle">1</div>
+          <span class="step__label">Tipo</span>
+        </div>
+        <div class="step__connector"></div>
+        <div class="step active" data-step="2">
+          <div class="step__circle">2</div>
+          <span class="step__label">Extras</span>
+        </div>
+        <div class="step__connector"></div>
+        <div class="step active" data-step="3">
+          <div class="step__circle">3</div>
+          <span class="step__label">Plazo</span>
+        </div>
+      </div>
+
+      <div class="main__grid">
+
+        <!-- Left: form -->
+        <div class="form-col">
+
+          <!-- Step 1: Project type -->
+          <div class="form-section reveal" id="section-type">
+            <div class="form-section__header">
+              <span class="form-section__num">01</span>
+              <div>
+                <h2 class="form-section__title">Tipo de proyecto</h2>
+                <p class="form-section__desc">Selecciona la categoría que mejor describe tu idea.</p>
+              </div>
+            </div>
+            <div class="type-grid" id="typeGrid">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Step 2: Extras -->
+          <div class="form-section reveal" id="section-extras">
+            <div class="form-section__header">
+              <span class="form-section__num">02</span>
+              <div>
+                <h2 class="form-section__title">Funcionalidades extra</h2>
+                <p class="form-section__desc">Añade todo lo que necesites. El precio se ajusta solo.</p>
+              </div>
+            </div>
+            <div class="extras-grid" id="extrasGrid">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Step 3: Deadline -->
+          <div class="form-section reveal" id="section-deadline">
+            <div class="form-section__header">
+              <span class="form-section__num">03</span>
+              <div>
+                <h2 class="form-section__title">Plazo de entrega</h2>
+                <p class="form-section__desc">El tiempo disponible afecta el costo final.</p>
+              </div>
+            </div>
+            <div class="deadline-options" id="deadlineOptions">
+              <!-- Populated by JS -->
+            </div>
+            <div class="urgency-note hidden" id="urgencyNote">
+              ⚡ <strong>Entrega urgente:</strong> se aplica un factor de +20% por acelerar el trabajo.
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right: summary -->
+        <aside class="summary-col" id="summaryCol">
+          <div class="summary-card">
+            <p class="summary-card__label">Total estimado</p>
+            <div class="summary-card__price" id="totalPrice">$0</div>
+            <p class="summary-card__currency">MXN · precio orientativo</p>
+
+            <div class="summary-divider"></div>
+
+            <div class="summary-list" id="summaryList">
+              <!-- Populated by JS -->
+            </div>
+
+            <div class="summary-divider"></div>
+
+            <button class="btn-quote" id="btnQuote">
+              Solicitar cotización formal
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+            <p class="summary-card__note">Respuesta en menos de 24 h</p>
+          </div>
+        </aside>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-overlay hidden" id="modalOverlay">
+    <div class="modal">
+      <button class="modal__close" id="modalClose">✕</button>
+      <h2 class="modal__title">¡Gracias por tu interés!</h2>
+      <p class="modal__text">Tu cotización estimada es <strong id="modalPrice"></strong>.<br/>Para recibir una propuesta formal, contáctame directamente:</p>
+      <a href="mailto:ricardoavilacortes@gmail.com" class="btn-quote" style="display:inline-flex;margin-top:1rem">
+        ricardoavilacortes@gmail.com
+      </a>
+    </div>
+  </div>
+
+  <script type="module" src="src/js/data.js"></script>
+  <script type="module" src="src/js/calculator.js"></script>
+  <script type="module" src="src/js/ui.js"></script>
+  <script type="module" src="src/js/animations.js"></script>
+  <script type="module" src="src/js/main.js"></script>
+</body>
+</html>
